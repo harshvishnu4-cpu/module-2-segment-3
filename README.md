@@ -33,7 +33,7 @@ A small "DEV" panel appears at the bottom of the screen; click it to open. It is
 
 | Path | What it holds |
 | --- | --- |
-| `index.html` | The player shell: header, instruction heading, picture and activity card, button row, caption and feedback strip |
+| `index.html` | The player shell: header, instruction card, picture and activity card, button row, caption and feedback strip |
 | `css/styles.css` | All styling: layout tokens at the top, then the shell, each activity, and the tablet, mobile and reduced-motion rules |
 | `js/content.js` | **All lesson content**: screens, narration, feedback, words, note, quiz, hotspot positions |
 | `js/manifest.js` | Asset mapping: key → file, size, Drive ID. Generated, do not edit by hand |
@@ -52,13 +52,13 @@ A small "DEV" panel appears at the bottom of the screen; click it to open. It is
 
 ## Screen layout
 
-Where things sit follows the Segment 7 lesson (module-2-segment-7.vercel.app): tools in one header row, a plain heading, the picture at the top left beside a full-height card, and the main button under the card. Every screen keeps the colours, button sizes and margins of the Segment 5 "Reading Signs" lesson, so the segments feel like one product. It scales with the window.
+Where things sit follows the Segment 6 and Segment 8 lessons (mod-2-seg-6.netlify.app, mod-2-seg-8.netlify.app): four small icons in the header, a slim instruction card with the replay button in it, the picture beside one compact card, and the main button inside that card, or on the picture when the picture is on its own. Colours stay those of the Segment 5 lesson. It scales with the window. `js/dock.js` places the button row; on narrow screens, or where the buttons would cover something, the row stays under the content.
 
-Type follows the sizes Segment 5 shows on a laptop, not the enlarged sizes it uses on a large monitor: on a 1366 × 768 screen the instruction heading is 25 px, the stage title 15 px, and options and buttons 17 px. Everything grows in step with the window (about 1.4 times these sizes at 1920 × 1080), and body text never drops below 16 px. To make the whole lesson larger or smaller, change the one `font-size` line at the end of `:root` in `css/styles.css`.
+Type follows the sizes Segment 5 shows on a laptop, not the enlarged sizes it uses on a large monitor: on a 1366 × 768 screen the instruction is 18 px, the stage title 18 px, and options and buttons 17 px. Everything grows in step with the window (about 1.4 times these sizes at 1920 × 1080), and body text never drops below 16 px. To make the whole lesson larger or smaller, change the one `font-size` line at the end of `:root` in `css/styles.css`.
 
 | Area | What goes there |
 | --- | --- |
-| Header | Back, progress dots and stage title on the left; Listen, My Words, My Notes, Captions, Mute, then Start again set apart, on the right |
+| Header | Back, progress dots and stage title on the left; My Words, My Notes, Mute and More (Captions, Start again) on the right. Replay sits in the instruction card. |
 | Instruction | A large plain heading, no box |
 | Body | Picture on the left, white activity card on the right (options, name tiles, basket, word card). Screens with no activity use the full width |
 | Microphone | The mic bar from the Figma file (Communication design, node 289:2970): a white pill on the lower edge of the picture with the round navy mic filling its right end. The bar holds the sentence to say; it shows "Recording…" and a timer while recording, and "Your audio..." in grey if a bar has no sentence. All its sizes are fractions of one value, `--bar-h` on `.ans-bar` in `css/styles.css` |
@@ -77,7 +77,7 @@ Colours, spacing, corner sizes and margins are the variables at the top of `css/
 | Try again | Yellow `#FFE3A8` |
 | Side margin, gap, corners | 120 px, 18 px, 18 px at 1920 × 1080 (`--mx`, `--gap`, `--rad`); the margin is 58 px on tablets |
 
-The scenes, object cards and note are the supplied artwork, unchanged. Controls and labels use line icons (`icon()` in `js/ui.js`) instead of the supplied symbol cards SY01–SY10, which stay in the asset folder but are not shown. The mic button uses the Figma icon (`assets/ui/mic.svg`). The header ranks its buttons: Listen (filled), My Words, My Notes, then Start again set apart.
+The scenes, object cards and note are the supplied artwork, unchanged. Controls and labels use line icons (`icon()` in `js/ui.js`) instead of the supplied symbol cards SY01–SY10, which stay in the asset folder but are not shown. The mic button uses the Figma icon (`assets/ui/mic.svg`). Header tools are small icons; the less used ones are under More.
 
 On phones and tablets held upright the picture and the activity card stack in one column and the page scrolls. Below a picture width of 600 px the objects in the picture become too small to tap, so they are offered as a grid of cards in the activity card instead.
 

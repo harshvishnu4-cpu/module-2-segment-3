@@ -579,7 +579,22 @@ for (const vp of [{ w: 1920, h: 1080, n: 'desktop' }, { w: 1366, h: 768, n: 'lap
           }
         }
         const body = R(document.getElementById('body'));
-        if (seen(rowEl) && R(rowEl).top < body.bottom - 1) out.push('button row overlaps the body');
+        const dock = document.getElementById('app').dataset.dock;
+        const controls = [...rowEl.querySelectorAll('button, .counter, .status-slot > *, .opt-tag')].filter((e) => seen(e) && e.textContent.trim());
+        if (!dock && seen(rowEl) && R(rowEl).top < body.bottom - 1) out.push('button row overlaps the body');
+        if (dock && controls.length) {
+          /* buttons sit inside the card or on the picture, and must not cover anything in it */
+          const host = document.querySelector('[data-docked]'), h = R(host);
+          const mine = controls.map(R);
+          if (mine.some((r) => r.left < h.left - 2 || r.right > h.right + 2 || r.top < h.top - 2 || r.bottom > h.bottom + 2)) out.push('docked buttons outside their card');
+          if (dock === 'card') {
+            for (const e of host.querySelectorAll('button, img, input, textarea, p, li')) {
+              if (!seen(e) || e.closest('.sr-only')) continue;
+              const r = R(e);
+              if (mine.some((m) => r.right > m.left + 2 && r.left < m.right - 2 && r.bottom > m.top + 2 && r.top < m.bottom - 2)) { out.push(`docked buttons cover ${e.className || e.tagName}`); break; }
+            }
+          }
+        }
         if (body.height < 120) out.push('body area collapsed');
       }
       if (document.documentElement.scrollWidth > window.innerWidth + 1) out.push('horizontal overflow');

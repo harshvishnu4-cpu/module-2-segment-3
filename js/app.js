@@ -37,6 +37,10 @@
         S3.Panels.myWords();
       });
       $('btnMenu').addEventListener('click', () => App.restart());
+      const more = $('more');
+      document.addEventListener('click', (e) => { if (more.open && (!more.contains(e.target) || e.target.closest('.more-item'))) more.open = false; });
+      more.addEventListener('keydown', (e) => { if (e.key === 'Escape') { more.open = false; more.querySelector('summary').focus(); } });
+      S3.Dock.start();
       $('btnNext').addEventListener('click', () => {
         if (!nextCfg || $('btnNext').getAttribute('aria-disabled') === 'true') return;
         (nextCfg.onClick || App.advance)();

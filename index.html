@@ -20,29 +20,36 @@
       <div id="progress" class="dots" role="img" aria-label="Progress"></div>
       <div class="st-title"><span id="stageNo" class="sr-only"></span><p id="stageTitle" class="st-name"></p></div>
       <div class="head-tools" role="toolbar" aria-label="Lesson tools">
-        <button id="btnReplay" class="icon-btn labelled primary" type="button" aria-label="Replay narration" title="Listen again">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.8 6.4a8 8 0 0 1 0 11.2"/></svg><span class="lbl">Listen</span>
-        </button>
-        <button id="btnWords" class="icon-btn labelled" type="button" aria-label="My Words" title="My Words">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.6 3.5 5v13c3.500-.4 6.500 0 8.500 1.500 2-1.500 5-1.900 8.500-1.500V5c-3.500-.4-6.500 0-8.500 1.500zM12 6.500v13"/></svg><span class="lbl">My Words</span>
+        <button id="btnWords" class="icon-btn" type="button" aria-label="My Words" title="My Words">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.6 3.5 5v13c3.500-.4 6.500 0 8.500 1.500 2-1.500 5-1.900 8.500-1.500V5c-3.500-.4-6.500 0-8.500 1.500zM12 6.500v13"/></svg>
         </button>
         <button id="btnNotes" class="icon-btn" type="button" aria-label="My Notes" title="My Notes">
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.500h14v12l-5 5H5zM19 15.500h-5v5M8 8h8M8 11.500h8M8 15h3"/></svg>
         </button>
-        <button id="btnCaptions" class="icon-btn" type="button" aria-label="Captions" aria-pressed="true">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.4 10.4a2.3 2.3 0 100 3.2M17 10.4a2.3 2.3 0 100 3.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
-      </button>
         <button id="btnMute" class="icon-btn" type="button" aria-label="Mute sound" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="slash" d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
-        <span class="tool-sep" aria-hidden="true"></span>
-        <button id="btnMenu" class="icon-btn minor" type="button" aria-label="Start again" title="Start again">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4.5 4.5v4h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <details id="more" class="more">
+          <summary class="icon-btn" aria-label="More options" title="More options">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+          </summary>
+          <div class="more-menu">
+        <button id="btnCaptions" class="more-item" type="button" aria-label="Captions" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.4 10.4a2.3 2.3 0 100 3.2M17 10.4a2.3 2.3 0 100 3.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Captions</span>
+      </button>
+        <button id="btnMenu" class="more-item" type="button" aria-label="Start again" title="Start again">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4.5 4.5v4h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Start again</span>
         </button>
+          </div>
+        </details>
       </div>
     </header>
 
-    <div class="instr" id="instr"><h1 id="instruction" class="instruction" tabindex="-1"></h1></div>
+    <div class="instr" id="instr"><h1 id="instruction" class="instruction" tabindex="-1"></h1>
+        <button id="btnReplay" class="icon-btn replay" type="button" aria-label="Replay narration" title="Listen again">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.8 6.4a8 8 0 0 1 0 11.2"/></svg>
+        </button>
+    </div>
 
     <!-- picture on the left, the activity card on the right -->
     <div class="body" id="body">
@@ -71,6 +78,7 @@
   <script src="js/manifest.js"></script>
   <script src="js/config.js"></script>
   <script src="js/content.js"></script>
+  <script src="js/dock.js"></script>
   <script src="js/state.js"></script>
   <script src="js/speech.js"></script>
   <script src="js/recorder.js"></script>

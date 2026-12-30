@@ -824,21 +824,48 @@ dialog.note-view { width: min(46rem, 94vw); }
   .tool-sep { display: none; }
 }
 
-/* ---------- placements follow Segment 7: tools in the header, plain heading, picture left, card right ---------- */
-.instr, .instr.speaking { margin-top: 0.9rem; padding: 0; background: none; box-shadow: none; }
-.instruction { font-size: 2.17rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
-.instruction.long { font-size: 1.7rem; }
-.st-name { font-size: 1.33rem; color: var(--muted); }
-#btnCaptions[aria-pressed='false'], #btnMute[aria-pressed='true'] { background: var(--soft); color: var(--muted); }
-#btnCaptions svg, #btnMute svg { width: max(1.4rem, 20px); height: max(1.4rem, 20px); }
+/* ---------- layout follows Segments 6 and 8: four small tools, slim instruction card,
+   picture beside one compact card, the main button inside that card (or on the picture) ---------- */
+.instr { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.7rem; padding: 0.45rem 0.6rem 0.45rem 1.5rem; min-height: 4.1rem; }
+.instruction { flex: 1; min-width: 0; font-size: 1.55rem; font-weight: 700; line-height: 1.3; }
+.instruction.long { font-size: 1.4rem; }
+.st-name { font-size: 1.6rem; }
+.body { margin-top: 0.9rem; }
+
+/* small round tools: the circle looks small, the touch area stays 44px */
+.stage-head .icon-btn, .instr .icon-btn { position: relative; isolation: isolate; width: 44px; height: 44px; background: none; box-shadow: none; }
+.stage-head .icon-btn::before, .instr .icon-btn::before { content: ''; position: absolute; inset: 4px; z-index: -1; border-radius: 50%; background: var(--surface); box-shadow: var(--btn-shadow); }
+.instr .icon-btn::before { background: var(--soft); box-shadow: none; }
+.stage-head .icon-btn svg, .instr .icon-btn svg { width: 18px; height: 18px; }
+.stage-head { gap: 0.6rem; }
+.head-tools { gap: 0.1rem; }
+#btnMute[aria-pressed='true']::before { background: var(--soft); }
+
+.more { position: relative; }
+.more > summary { list-style: none; }
+.more > summary::-webkit-details-marker { display: none; }
+.more-menu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 40; min-width: 13rem; padding: 0.4rem; display: flex; flex-direction: column; gap: 0.2rem; background: var(--surface); border-radius: 0.9rem; box-shadow: 0 16px 36px -12px rgba(14, 26, 64, 0.35); }
+.more-item { display: flex; align-items: center; gap: 0.7rem; min-height: 44px; padding: 0 0.8rem; border: 0; border-radius: 0.6rem; background: none; font-size: 1.25rem; font-weight: 600; text-align: left; cursor: pointer; }
+.more-item:hover { background: var(--soft); }
+.more-item svg { width: 18px; height: 18px; flex: none; }
+#btnCaptions[aria-pressed='false'] { color: var(--muted); }
+#btnCaptions[aria-pressed='false'] span::after { content: ' (off)'; }
 
 @media (min-width: 1001px) and (min-aspect-ratio: 1/1) and (min-height: 600px) {
-  /* picture at the top left, card full height on the right, so the main button sits right under it */
   .app[data-stage='scene'] .lay:not(.no-side) { grid-template-columns: min(max(600px, calc((100cqw - var(--gap)) * 0.54)), calc(100cqw - 24rem - var(--gap)), calc(100cqh * 1.7769)) minmax(0, 1fr); }
   .app[data-stage='scene'] .lay:not(.no-side) .stage { justify-content: flex-start; }
   .app[data-stage='scene'] .lay:not(.no-side) .scene-wrap { flex: none; width: 100%; aspect-ratio: 1.7769; }
-  /* picture on its own: centred, no blurred fill around it */
+  /* the card is as tall as the picture, taller only if its content needs it */
+  .app[data-stage='scene'] .lay:not(.no-side) .tray { align-self: start; min-height: var(--pic-h, 0px); max-height: 100%; }
   .lay.no-side .scene-wrap { flex: none; width: min(100%, calc((100cqh) * 1.7769)); aspect-ratio: 1.7769; margin: auto; }
+  /* js/dock.js places the button row inside the card or on the picture */
+  .app[data-dock] .row-btns { grid-row: auto; grid-column: auto; position: absolute; z-index: 5; margin: 0; min-height: 0; padding: 0 var(--rad); pointer-events: none; }
+  .app[data-dock] .row-btns > * { pointer-events: auto; }
+  .app[data-dock] .row-btns { flex-wrap: wrap; justify-content: flex-end; row-gap: 0.4rem; }
+  .app[data-dock] .row-right { flex: 0 1 auto; }
+  /* answer choices count towards the card's height, so the button gets its own space below them */
+  .app[data-stage] .tray > .options { flex-basis: auto; }
+  .app[data-dock='card'] [data-docked] { padding-bottom: calc(var(--dock-h, 4rem) + var(--rad)) !important; }
 }
 @media (max-aspect-ratio: 1/1), (max-width: 700px) {
   .instruction, .instruction.long { font-size: 1.526rem; }

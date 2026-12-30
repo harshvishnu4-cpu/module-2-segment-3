@@ -41,7 +41,7 @@ Screenshots of every screen type were also reviewed by eye at those five sizes a
 
 ## What follows Segment 5 and what does not
 
-Placements now follow Segment 7 (tools in the header, plain heading, picture left, full-height card right, main button under the card); this replaces the Segment 5 placements described next.
+Placements now follow Segments 6 and 8 (four small header icons, instruction card with replay, picture beside a compact card, main button inside the card or on the picture); this replaces the Segment 5 placements described next. The layout check was changed to match: instead of requiring the button row to stay below the content, it now requires docked buttons to sit inside their card or picture and not cover anything in a card.
 
 Follows Segment 5: the Outfit font, the navy, grey, blue, green and yellow colours, the type sizes (as Segment 5 shows them on a 1366 × 768 laptop: stage title 25 px, instruction 21 px, options and buttons 17 px, hints 13 px), the framed panel and side margins, the header (Back, progress dots, stage title, round buttons on the right), the instruction card, the picture-left / activity-card-right body, stacked answer options, the name-tile bank for matching, the mic bar on the picture, the Optional / Skip / main-button row, the full-width feedback bar, and the round buttons at the bottom left.
 
