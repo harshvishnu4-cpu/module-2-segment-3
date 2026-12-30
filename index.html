@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Store Cupboard · Segment 3</title>
+  <meta name="theme-color" content="#0E1A40">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%276%27 fill=%27%230e1a40%27/%3E%3Cpath d=%27M5 8h14v11H5zM9 8V5h6v3%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/Outfit-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app" class="app" data-screen="start">
+    <a class="skip-link" href="#stage">Skip to the activity</a>
+
+    <header class="stage-head">
+      <button id="btnBack" class="icon-btn" type="button" aria-label="Back" title="Back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div id="progress" class="dots" role="img" aria-label="Progress"></div>
+      <div class="st-title"><span id="stageNo" class="sr-only"></span><p id="stageTitle" class="st-name"></p></div>
+      <div class="head-tools" role="toolbar" aria-label="Lesson tools">
+        <button id="btnReplay" class="icon-btn labelled primary" type="button" aria-label="Replay narration" title="Listen again">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.8 6.4a8 8 0 0 1 0 11.2"/></svg><span class="lbl">Listen</span>
+        </button>
+        <button id="btnWords" class="icon-btn labelled" type="button" aria-label="My Words" title="My Words">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.6 3.5 5v13c3.500-.4 6.500 0 8.500 1.500 2-1.500 5-1.900 8.500-1.500V5c-3.500-.4-6.500 0-8.500 1.500zM12 6.500v13"/></svg><span class="lbl">My Words</span>
+        </button>
+        <button id="btnNotes" class="icon-btn" type="button" aria-label="My Notes" title="My Notes">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.500h14v12l-5 5H5zM19 15.500h-5v5M8 8h8M8 11.500h8M8 15h3"/></svg>
+        </button>
+        <button id="btnCaptions" class="icon-btn" type="button" aria-label="Captions" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.4 10.4a2.3 2.3 0 100 3.2M17 10.4a2.3 2.3 0 100 3.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+        <button id="btnMute" class="icon-btn" type="button" aria-label="Mute sound" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="slash" d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+        <span class="tool-sep" aria-hidden="true"></span>
+        <button id="btnMenu" class="icon-btn minor" type="button" aria-label="Start again" title="Start again">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4.5 4.5v4h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="instr" id="instr"><h1 id="instruction" class="instruction" tabindex="-1"></h1></div>
+
+    <!-- picture on the left, the activity card on the right -->
+    <div class="body" id="body">
+      <div class="lay no-side" id="lay">
+        <main id="stage" class="stage" tabindex="-1"></main>
+        <aside id="tray" class="tray" aria-label="Activity"></aside>
+      </div>
+    </div>
+
+    <!-- status on the left, Skip / Continue style buttons on the right -->
+    <footer class="row-btns actions">
+      <div id="status" class="status"><span id="counter" class="counter" hidden></span><div id="statusSlot" class="status-slot"></div></div>
+      <div id="rowRight" class="row-right"></div>
+      <button id="btnNext" class="btn primary next" type="button" hidden></button>
+    </footer>
+
+    <!-- captions and feedback: the bottom edge of the panel -->
+    <div id="message" class="message" aria-hidden="false"></div>
+
+    <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <div id="notice" class="notice" role="status" hidden></div>
+  </div>
+
+  <noscript><p style="padding:2rem;font-family:sans-serif">This lesson needs JavaScript to run.</p></noscript>
+
+  <script src="js/manifest.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/recorder.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/panels.js"></script>
+  <script src="js/screens.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
